@@ -41,7 +41,8 @@ def draw_detected_regions(
 
         draw.rectangle([x1, y1, x2, y2], fill=(*rgb, 34), outline=(*rgb, 245), width=box_thickness)
 
-        tag = dtype
+        defect_num = det.get("defect_number")
+        tag = f"Defect {defect_num} - {dtype}" if defect_num is not None else dtype
         text_bbox = draw.textbbox((0, 0), tag, font=label_font)
         tw = text_bbox[2] - text_bbox[0]
         th = text_bbox[3] - text_bbox[1]
@@ -83,6 +84,22 @@ def crop_defect_region(
         return image.copy()
 
     return image.crop((cx1, cy1, cx2, cy2))
+
+
+def fit_card_thumbnail(
+    image: Image.Image,
+    target_size: tuple[int, int] = (420, 260),
+    bg_rgb: tuple[int, int, int] = (26, 19, 14),
+) -> Image.Image:
+    """Fit a cropped defect image cleanly inside a uniform thumbnail frame."""
+    tw, th = target_size
+    frame = Image.new("RGB", (tw, th), bg_rgb)
+    copy = image.convert("RGB")
+    copy.thumbnail((tw - 12, th - 12), Image.Resampling.LANCZOS)
+    ox = (tw - copy.width) // 2
+    oy = (th - copy.height) // 2
+    frame.paste(copy, (ox, oy))
+    return frame
 
 
 def create_wipe_comparison(

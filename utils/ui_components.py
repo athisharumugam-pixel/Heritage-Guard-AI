@@ -59,6 +59,11 @@ def render_coordinate_map(
         map_df = pd.DataFrame(
             [
                 {
+                    "Defect": (
+                        f"Defect {d['defect_number']} – {d['defect_type']}"
+                        if d.get("defect_number") is not None
+                        else d["defect_type"]
+                    ),
                     "Defect Type": d["defect_type"],
                     "X_Start": d["x1"],
                     "X_End": d["x2"],
@@ -94,7 +99,7 @@ def render_coordinate_map(
                     ),
                     legend=None,
                 ),
-                tooltip=["Defect Type", "X Coordinate", "Y Coordinate", "Z Coordinate"],
+                tooltip=["Defect", "X Coordinate", "Y Coordinate", "Z Coordinate"],
             )
             .properties(height=320)
         )
@@ -119,11 +124,16 @@ def render_coordinate_map(
         rw = max(8.0, (d["width_px"] / max(1, surface_width_px)) * plot_w)
         rh = max(8.0, (d["height_px"] / max(1, surface_height_px)) * plot_h)
         c = color_map.get(d["defect_type"], "#C88A3B")
+        label = (
+            f"Defect {d['defect_number']} - {d['defect_type']}"
+            if d.get("defect_number") is not None
+            else d["defect_type"]
+        )
         rects.append(
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{rw:.1f}" height="{rh:.1f}" '
             f'fill="{c}" fill-opacity="0.30" stroke="{c}" stroke-width="2.5" rx="4"/>'
             f'<text x="{x + 6:.1f}" y="{y + 18:.1f}" fill="#FFFBF4" font-size="12" font-weight="bold">'
-            f'{html.escape(d["defect_type"])}</text>'
+            f'{html.escape(label)}</text>'
         )
 
     svg = f"""

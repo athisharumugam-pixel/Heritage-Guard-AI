@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C88A3B" />
+  <title>SMART HERITAGE GUARD — Offline</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #16110D;
+      color: #F7F1E5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #221A14;
+      border: 1px solid rgba(200, 138, 59, 0.35);
+      border-top: 4px solid #C88A3B;
+      border-radius: 16px;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+    img {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 0.65rem 0;
+      letter-spacing: 0.04em;
+      color: #FFFBF4;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #D5C6B3;
+      margin: 0 0 1.25rem 0;
+    }
+    button {
+      background: #C88A3B;
+      color: #16110D;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/icons/icon-192.png" alt="Smart Heritage Guard" />
+    <h1>SMART HERITAGE GUARD</h1>
+    <p>
+      Server connection unavailable. Live image upload, AI defect analysis,
+      measurement calculations, and ESP32 cleaning commands require an active
+      connection to the SMART HERITAGE GUARD backend server.
+    </p>
+    <button onclick="window.location.reload()">Retry Connection</button>
+  </div>
+</body>
+</html>

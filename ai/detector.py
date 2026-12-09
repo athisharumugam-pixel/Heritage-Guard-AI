@@ -97,7 +97,8 @@ def _extract_mask_boxes(
     scale_y = orig_h / float(work_h)
 
     results: List[Dict] = []
-    for _, gx1, gy1, gx2, gy2 in components[:max_boxes]:
+    frame_work_area = float(max(1, h * w))
+    for area, gx1, gy1, gx2, gy2 in components[:max_boxes]:
         x1 = max(0, int(round(gx1 * scale_x)))
         y1 = max(0, int(round(gy1 * scale_y)))
         x2 = min(orig_w, int(round(gx2 * scale_x)))
@@ -107,6 +108,21 @@ def _extract_mask_boxes(
         bh = max(1, y2 - y1)
         x_center = round(x1 + bw / 2.0, 1)
         y_center = round(y1 + bh / 2.0, 1)
+
+        # Deterministic confidence derived from component pixel density inside its box
+        box_work_area = float(max(1, (gx2 - gx1) * (gy2 - gy1)))
+        fill_ratio = min(1.0, area / box_work_area)
+        area_ratio = area / frame_work_area
+        confidence = round(min(0.98, max(0.45, 0.48 + 0.42 * fill_ratio + min(0.10, area_ratio * 2.5))), 2)
+
+        if defect_type == "Cracks":
+            severity = "High (Human Check)"
+        elif area_ratio >= 0.08:
+            severity = "High"
+        elif area_ratio >= 0.025:
+            severity = "Moderate"
+        else:
+            severity = "Low"
 
         results.append(
             {
@@ -120,6 +136,8 @@ def _extract_mask_boxes(
                 "x_coord": x_center,
                 "y_coord": y_center,
                 "z_coord": "N/A",
+                "confidence": confidence,
+                "severity": severity,
             }
         )
     return results

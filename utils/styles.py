@@ -340,15 +340,19 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
 @media (max-width: 768px) {
     .block-container {
         padding-top: 1rem;
-        padding-left: 0.9rem;
-        padding-right: 0.9rem;
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+    .stButton > button {
+        min-height: 44px !important;
+        width: 100%;
     }
     .hg-home-hero {
-        min-height: 430px;
-        padding: 2rem 1.35rem;
+        min-height: 400px;
+        padding: 1.75rem 1.25rem;
     }
     .hg-home-title {
-        font-size: 1.95rem;
+        font-size: 1.85rem;
     }
     .hg-home-points li {
         font-size: 0.95rem;
@@ -356,6 +360,9 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
     }
     .hg-section-header h2 {
         font-size: 1.4rem;
+    }
+    .hg-clean-card, .hg-surface-card {
+        padding: 1.1rem 1.1rem;
     }
 }
 </style>
